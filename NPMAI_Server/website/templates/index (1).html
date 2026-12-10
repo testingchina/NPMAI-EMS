@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NPMAI-PEMS — Predictive Electrical Monitoring</title>
+<meta name="description" content="NPMAI-PEMS finds loose electrical connections weeks before they become dangerous, and prepares the safety certificates your building needs from real data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+.fig{margin:26px 0;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg-panel)}
+.fig svg{width:100%;height:auto;display:block}.fig figcaption{font-size:13px;color:var(--text-secondary);margin-top:8px}
+.bx{fill:var(--bg-deep);stroke:var(--line-bright);stroke-width:1.2}.bx2{fill:var(--teal-dim);stroke:var(--teal);stroke-width:1.2}
+.t{fill:var(--text-primary);font:500 13px var(--font-body)}.s{fill:var(--text-secondary);font:12px var(--font-body)}
+.ln{stroke:var(--text-tertiary);stroke-width:1.5;fill:none}.ar{fill:var(--text-tertiary)}
+.prose h3{font-size:21px;margin:34px 0 10px}.prose sub,.prose sup{font-size:.75em}
+details.cert{border:1px solid var(--line);border-radius:10px;background:var(--bg-panel);margin-bottom:8px}
+details.cert summary{cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:baseline;list-style:none;font-size:15px}
+details.cert summary::-webkit-details-marker{display:none}
+details.cert .n{font-family:var(--font-mono);font-size:12px;color:var(--text-tertiary);width:22px;flex-shrink:0}
+details.cert .tag{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--text-tertiary)}
+details.cert .body{padding:0 16px 14px;color:var(--text-secondary);font-size:14.5px}details.cert .body p{margin-bottom:8px}details.cert .body b{color:var(--text-primary)}
+details.cert[open]{border-color:var(--line-bright)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" class="ar"/></marker></defs></svg>
+{% set wa = 'https://wa.me/917878455129?text=Hi%2C%20I%20want%20an%20installation%20review%20for%20my%20building' %}
+<nav class="nav" id="nav"><div class="container nav-inner">
+  <a href="/" class="brand">NPMAI-PEMS</a>
+  <div class="nav-links"><a href="#process">Process</a><a href="#system">System</a><a href="#physics">Physics</a><a href="#certificates">Certificates</a><a href="#monitoring">Monitoring</a><a href="#about">About</a></div>
+  <div class="nav-actions">
+    {% if logged_in %}<a href="/dashboard" class="btn btn-ghost">Dashboard</a>{% else %}<a href="/login" class="btn btn-ghost">Log in</a>{% endif %}
+    <a href="{{ wa }}" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp us</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</div>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <a href="#process">Process</a><a href="#system">System</a><a href="#physics">Physics</a><a href="#certificates">Certificates</a><a href="#monitoring">Monitoring</a><a href="#about">About</a>
+  {% if logged_in %}<a href="/dashboard">Dashboard</a>{% else %}<a href="/login">Log in</a><a href="/register">Create account</a>{% endif %}
+</div></nav>
+
+<main>
+<section class="hero"><div class="container"><div class="hero-copy">
+  <div class="eyebrow">Predictive electrical monitoring</div>
+  <h1>Most electrical fires don't start suddenly.<br><span class="hero-underline">They start quietly.</span></h1>
+  <p class="hero-sub">NPMAI-PEMS watches every connection in your electrical panels and tells you a joint is loosening weeks before it is hot enough to matter. The same data prepares the safety certificates your building has to hold.</p>
+  <div class="hero-cta-row"><a href="{{ wa }}" target="_blank" rel="noopener" class="btn btn-thermal">Message us on WhatsApp</a><a href="#process" class="btn btn-ghost">How it works</a></div>
+  <div class="hero-microcopy mono">+91 78784 55129 · Our engineers reply, then visit your building.</div>
+</div></div></section>
+
+<section class="section" id="problem"><div class="container prose">
+  <div class="eyebrow">The problem</div>
+  <h2 style="font-size:clamp(26px,3.2vw,38px);margin-bottom:20px">A loose connection grows its own problem.</h2>
+  <p>Inside every panel, each breaker is joined to its wire by a screwed joint. Heating and cooling slowly work the screw loose. A looser joint resists electricity more, resistance becomes heat, and heat loosens the joint further. This loop runs for <strong>weeks or months</strong>, and from the outside the joint looks normal until the last few days.</p>
+  <p>A one-off inspection with a thermal camera only shows one moment, often at a quiet hour when little current is flowing. We watch continuously, so we see the drift, not just the snapshot.</p>
+</div></section>
+
+<hr class="divider container">
+<section class="section" id="process"><div class="container">
+  <div class="section-head"><div class="eyebrow">How it works with you</div><h2>From a message to a monitored building.</h2><p>Seven steps. You are never asked to commit before our engineers have seen your building.</p></div>
+  <div class="channels">
+    <div class="channel"><div class="channel-tag mono">01</div><h3>You message us</h3><p>Send a WhatsApp message with the building's location, floors and roughly how many electrical panels it has.</p></div>
+    <div class="channel"><div class="channel-tag mono">02</div><h3>Our engineers talk to you</h3><p>We call, understand how the building is used, and agree a time to visit.</p></div>
+    <div class="channel"><div class="channel-tag mono">03</div><h3>Site review</h3><p>Engineers inspect the panels and joints, note the condition of the wiring, and check what the building's certificates currently look like.</p></div>
+    <div class="channel"><div class="channel-tag mono">04</div><h3>Plan and costing</h3><p>You receive a written installation plan and an exact cost for your building. Nothing is booked before you agree.</p></div>
+    <div class="channel"><div class="channel-tag mono">05</div><h3>Installation</h3><p>Sensors are fitted by qualified people with the panel switched off. Every panel is photographed and checked before it goes live.</p></div>
+    <div class="channel"><div class="channel-tag mono">06</div><h3>Data and certificates</h3><p>The system collects continuous data. Certificates are prepared from that data plus physical audit visits, and signed where the rules require a licensed engineer.</p></div>
+    <div class="channel"><div class="channel-tag mono">07</div><h3>You monitor everything</h3><p>Log in on your phone: panel health, alerts, electricity use and cost per panel, and your certificates.</p></div>
+  </div>
+</div></section>
+
+<hr class="divider container">
+<section class="section" id="system"><div class="container prose">
+  <div class="section-head"><div class="eyebrow">The system</div><h2>How data travels from a joint to your phone.</h2><p>Every reading follows the same path. The figure shows the whole journey; the notes below explain each stage.</p></div>
+  <figure class="fig"><svg viewBox="0 0 680 400" role="img" aria-label="System overview from panel to certificates">
+    <rect class="bx" x="10" y="10" width="200" height="110" rx="8"/><text class="t" x="24" y="34">Your electrical panel</text><text class="s" x="24" y="58">Current sensor on each wire</text><text class="s" x="24" y="76">Thermistor on each joint</text><text class="s" x="24" y="94">One thermistor for panel air</text>
+    <rect class="bx2" x="250" y="10" width="180" height="110" rx="8"/><text class="t" x="264" y="34">Sensor box</text><text class="s" x="264" y="58">Reads every 10 seconds</text><text class="s" x="264" y="76">Sends a 1-minute average</text><text class="s" x="264" y="94">Local alarm at 90 °C</text>
+    <rect class="bx" x="470" y="10" width="200" height="110" rx="8"/><text class="t" x="484" y="34">Secure link</text><text class="s" x="484" y="58">WiFi to the cloud</text><text class="s" x="484" y="76">Keeps readings if offline</text><text class="s" x="484" y="94">Sends them when back</text>
+    <path class="ln" d="M210 65 H250" marker-end="url(#ah)"/><path class="ln" d="M430 65 H470" marker-end="url(#ah)"/>
+    <path class="ln" d="M570 120 V145 H69 V170" marker-end="url(#ah)"/>
+    <rect class="bx" x="10" y="170" width="118" height="90" rx="8"/><text class="t" x="22" y="196">1 Receive</text><text class="s" x="22" y="216">Check the sender,</text><text class="s" x="22" y="234">store the reading</text>
+    <rect class="bx2" x="148" y="170" width="118" height="90" rx="8"/><text class="t" x="160" y="196">2 Physics</text><text class="s" x="160" y="216">Resistance, expected</text><text class="s" x="160" y="234">vs actual heat</text>
+    <rect class="bx" x="286" y="170" width="118" height="90" rx="8"/><text class="t" x="298" y="196">3 Trend</text><text class="s" x="298" y="216">Drift, days left,</text><text class="s" x="298" y="234">severity</text>
+    <rect class="bx" x="424" y="170" width="118" height="90" rx="8"/><text class="t" x="436" y="196">4 Explain</text><text class="s" x="436" y="216">Plain-language</text><text class="s" x="436" y="234">report</text>
+    <rect class="bx" x="562" y="170" width="108" height="90" rx="8"/><text class="t" x="574" y="196">5 Alert</text><text class="s" x="574" y="216">Phone alert and</text><text class="s" x="574" y="234">dashboard</text>
+    <path class="ln" d="M128 215 H148" marker-end="url(#ah)"/><path class="ln" d="M266 215 H286" marker-end="url(#ah)"/><path class="ln" d="M404 215 H424" marker-end="url(#ah)"/><path class="ln" d="M542 215 H562" marker-end="url(#ah)"/>
+    <path class="ln" d="M616 260 V282 H110 M340 282 V300 M570 282 V300 M110 282 V300" marker-end="url(#ah)"/><path class="ln" d="M340 282 V300" marker-end="url(#ah)"/><path class="ln" d="M570 282 V300" marker-end="url(#ah)"/>
+    <rect class="bx2" x="10" y="300" width="200" height="80" rx="8"/><text class="t" x="24" y="326">Your phone</text><text class="s" x="24" y="348">Status, usage, cost, alerts</text>
+    <rect class="bx" x="240" y="300" width="200" height="80" rx="8"/><text class="t" x="254" y="326">Engineer portal</text><text class="s" x="254" y="348">Audit, download, sign</text>
+    <rect class="bx" x="470" y="300" width="200" height="80" rx="8"/><text class="t" x="484" y="326">Certificates</text><text class="s" x="484" y="348">PDF with verification link</text>
+  </svg><figcaption>From the panel to the owner, the engineer and the certificate.</figcaption></figure>
+  <p><strong>In the panel.</strong> A ring-shaped current sensor surrounds each breaker's live wire, and a small thermistor is strapped to each joint. One more thermistor measures the air inside the panel. All of them are read through a switching chip, one after another, by a small computer in a fire-retardant box on the DIN rail.</p>
+  <p><strong>In the box.</strong> Every 10 seconds the box measures each breaker, checks the joint temperature against a fixed safety limit, and keeps a running average. Once a minute it sends one message per breaker. If the internet is down it keeps the messages in memory, and sends them when the link returns. The local alarm does not depend on any of this.</p>
+  <p><strong>In the cloud.</strong> Each message is checked (does it come from a registered device, for the right building and panel?), stored, and handed to the physics engine. The engine writes its results, the trend stage turns them into a status, and only those processed results are used to write the plain-language report. Serious and emergency findings become phone alerts; everything appears on the dashboard.</p>
+  <p><strong>For certificates.</strong> The same stored data is gathered into a certificate document. The engineer reviews it with a physical audit, signs it, and uploads it; it then appears in your dashboard with a verification link.</p>
+</div></section>
+
+<hr class="divider container">
+<section class="section" id="physics"><div class="container prose">
+  <div class="section-head"><div class="eyebrow">The physics engine</div><h2>Not a smoke detector. A resistance detector.</h2><p>This section derives every formula the engine uses, in the order it uses them. You only need school-level physics: Ohm's law, power, and the idea that heat flows from hot to cold.</p></div>
+
+  <h3>1. The loop that makes a loose joint worse</h3>
+  <figure class="fig"><svg viewBox="0 0 680 200" role="img" aria-label="Feedback loop of a loose joint">
+    <rect class="bx" x="10" y="30" width="140" height="64" rx="8"/><text class="t" x="24" y="58">Loose joint</text><text class="s" x="24" y="76">poor contact</text>
+    <rect class="bx" x="185" y="30" width="140" height="64" rx="8"/><text class="t" x="199" y="58">Resistance up</text><text class="s" x="199" y="76">R grows</text>
+    <rect class="bx" x="360" y="30" width="140" height="64" rx="8"/><text class="t" x="374" y="58">More heat</text><text class="s" x="374" y="76">P = I² × R</text>
+    <rect class="bx" x="535" y="30" width="135" height="64" rx="8"/><text class="t" x="549" y="58">Expansion</text><text class="s" x="549" y="76">cycles loosen it</text>
+    <path class="ln" d="M150 62 H185" marker-end="url(#ah)"/><path class="ln" d="M325 62 H360" marker-end="url(#ah)"/><path class="ln" d="M500 62 H535" marker-end="url(#ah)"/>
+    <path class="ln" d="M602 94 V150 H80 V94" marker-end="url(#ah)"/><text class="s" x="250" y="172">repeats for weeks to months</text>
+  </svg><figcaption>A slow feedback loop. It is slow, which is exactly why it can be caught early.</figcaption></figure>
+
+  <h3>2. Measuring current from a ring sensor</h3>
+  <p>A current transformer is a ring with many turns of wire. If its secondary coil has N turns for every one turn of the primary (the breaker's wire passes through the ring once), the current in the coil is a copy of the wire current divided by N. Ours has N = 1000. A resistor across the coil, the burden R<sub>b</sub>, converts that small current into a voltage the chip can read:</p>
+  <div class="eq">I_secondary = I ÷ N
+V = I_secondary × R_b = I × R_b ÷ N</div>
+  <p>Mains current alternates, so the voltage swings above and below a fixed middle level (about 1.65 V, half the supply) because the chip cannot read negative voltages. To get the size of the swing we need the root-mean-square (RMS) value, because heat depends on I², not on I. For a set of samples v<sub>k</sub>, the mean square of the swing is the variance:</p>
+  <div class="eq">mean(v²) − (mean v)²  =  mean of (v − middle level)²   (the middle level cancels exactly)
+V_rms = √( mean(v²) − (mean v)² )
+I_rms = V_rms × N ÷ R_b</div>
+  <p>The box samples for 100 ms, which is exactly 5 full mains cycles at 50 Hz (6 at 60 Hz). Whole cycles are essential: a partial cycle would bias the average. If the average voltage is far from the middle level, the engine treats it as a wiring fault and discards the reading instead of reporting a false current.</p>
+
+  <h3>3. Measuring temperature from a thermistor</h3>
+  <p>A thermistor is a resistor whose value falls as it warms. Placed in a divider with a fixed 10 kΩ resistor across the supply V<sub>s</sub>, the voltage at the middle point reveals its resistance, and the Beta equation turns that into temperature (in kelvin):</p>
+  <div class="eq">R_ntc = R_fixed × V ÷ (V_s − V)
+1/T = 1/T₀ + ln(R_ntc ÷ R₀) ÷ B       T₀ = 298.15 K (25 °C), R₀ = 10 kΩ, B = 3950 K</div>
+  <p>A reading near 0 V means a shorted sensor; near the supply means an unplugged one. Both are reported as faults, never as temperatures. Expect an accuracy of about ±2–3 °C near the 90 °C trip point until each sensor is calibrated.</p>
+
+  <h3>4. From heat to temperature: the thermal resistance θ</h3>
+  <p>Current I through a joint of resistance R releases electrical power as heat, P = I²R. The joint warms until the heat leaving it equals the heat arriving. Heat leaves roughly in proportion to how much hotter the joint (T<sub>j</sub>) is than the air (T<sub>a</sub>), which is Newton's law of cooling. Define θ as the temperature difference per watt:</p>
+  <div class="eq">steady state:   heat in = heat out
+                I² × R  =  (T_j − T_a) ÷ θ
+therefore       T_j − T_a = I² × R × θ</div>
+  <figure class="fig"><svg viewBox="0 0 680 160" role="img" aria-label="Thermal circuit analogy">
+    <circle class="bx2" cx="60" cy="85" r="30"/><text class="t" x="44" y="90">I²R</text><text class="s" x="22" y="140">heat source</text>
+    <path class="ln" d="M90 85 H130 l15 -18 l20 36 l20 -36 l20 36 l20 -36 l20 36 l15 -18 H330 H430"/><text class="t" x="190" y="48">θ  (K per watt)</text>
+    <circle cx="130" cy="85" r="4" class="ar"/><text class="s" x="104" y="116">joint T_j</text><circle cx="430" cy="85" r="4" class="ar"/><rect class="bx" x="450" y="60" width="130" height="50" rx="8"/><text class="t" x="464" y="82">Panel air</text><text class="s" x="464" y="100">temperature T_a</text>
+    <text class="s" x="190" y="140">T_j − T_a = P × θ   (like V = I × R)</text>
+  </svg><figcaption>Heat flow behaves like electric current: power is the flow, θ is the resistance, temperature difference is the voltage.</figcaption></figure>
+
+  <h3>5. Why temperature alone cannot be trusted</h3>
+  <p>A healthy joint at 30 A with R = 0.001 Ω releases 30² × 0.001 = 0.9 W. A loose joint at 15 A with R = 0.004 Ω releases 15² × 0.004 = 0.9 W. With θ ≈ 49 K/W both settle 44 °C above the air. A temperature alarm sees two identical joints; one of them is failing.</p>
+  <figure class="fig"><svg viewBox="0 0 680 250" role="img" aria-label="Two joints with the same temperature but different resistance">
+    <line class="ln" x1="40" y1="190" x2="640" y2="190"/>
+    <rect x="110" y="70" width="110" height="120" rx="4" fill="var(--teal)"/><rect x="400" y="70" width="110" height="120" rx="4" fill="var(--orange)"/>
+    <text class="t" x="110" y="62">+44 °C</text><text class="t" x="400" y="62">+44 °C</text>
+    <text class="s" x="96" y="212">Healthy: 30 A, 0.9 W</text><text class="s" x="380" y="212">Loose: 15 A, 0.9 W</text>
+    <text class="t" x="96" y="236">R = 0.001 Ω</text><text class="t" x="380" y="236">R = 0.004 Ω</text>
+    <text class="s" x="40" y="24">Same temperature rise, four times the resistance in the second joint.</text>
+  </svg><figcaption>Why the engine calculates resistance instead of watching temperature.</figcaption></figure>
+
+  <h3>6. Running the equation backwards: R<sub>effective</sub></h3>
+  <p>We measure I, T<sub>j</sub> and T<sub>a</sub>. θ we compute (next step). Rearranging the heat balance gives the joint's resistance at that moment, whatever the load:</p>
+  <div class="eq">R_effective = (T_j − T_a) ÷ (I² × θ)</div>
+  <p>Below about 1 A the denominator is tiny and a fraction of a degree of sensor noise turns into a wild resistance. So readings under 1 A are marked as low-current and skipped, never guessed. If the joint reads cooler than the air, the result is clamped to zero, because negative resistance is noise, not physics.</p>
+
+  <h3>7. Computing θ from the properties of air</h3>
+  <p>θ depends on how much surface the joint exposes and how well that surface sheds heat to the air. Writing h for the heat-transfer coefficient (watts lost per square metre per kelvin) and A for the exposed area:</p>
+  <div class="eq">θ = 1 ÷ ( h × A )          h = h_convection + h_radiation</div>
+  <p><strong>Convection.</strong> Warm air next to the joint rises and is replaced by cooler air. Engineers describe that with a few dimensionless numbers, using the air's conductivity k, kinematic viscosity ν, thermal diffusivity α and expansion coefficient β = 1/T<sub>film</sub>, all evaluated at the film temperature T<sub>film</sub> = (T<sub>j</sub> + T<sub>a</sub>)/2, and a characteristic height L:</p>
+  <div class="eq">Rayleigh number   Ra = g × β × (T_j − T_a) × L³ ÷ (ν × α)
+Prandtl number    Pr = ν ÷ α
+Nusselt number    Nu = [ 0.825 + 0.387 × Ra^(1/6) ÷ (1 + (0.492/Pr)^(9/16))^(8/27) ]²
+h_convection      = Nu × k ÷ L</div>
+  <p>The Nusselt correlation above is the standard Churchill–Chu expression for a vertical surface; it is valid from still, gentle air movement to turbulent flow, so no separate regime check is needed. <strong>Radiation.</strong> Every warm surface also radiates. For the modest temperature differences we care about, the exchange can be linearised: h<sub>radiation</sub> = 4 × ε × σ × T<sub>film</sub>³, where ε ≈ 0.9 is emissivity and σ = 5.67 × 10<sup>−8</sup> W/m²K⁴. Because k, ν and α change with temperature, θ is recomputed for every reading, so it tracks seasons and air-conditioning changes. For a small terminal of about 15 cm² exposed area, θ comes out around 50 K/W. This is a lumped model of an irregular real joint: where a joint's θ has been measured directly, the measured value replaces the calculation.</p>
+
+  <h3>8. Each joint is judged only against itself</h3>
+  <p>The engine learns each joint's healthy resistance R<sub>nom</sub> as the average of its first n valid readings, then locks it:</p>
+  <div class="eq">R_nom = (1 ÷ n) × Σ R_effective,i          (first n readings with I ≥ 1 A)</div>
+  <p>It is locked on purpose: if it kept updating, a slow real increase in resistance would be absorbed into "the new normal". This also means a joint that is already loose at installation would be learned as normal, so we install on joints that were freshly inspected or tightened. After a repair the baseline is relearned.</p>
+
+  <h3>9. Expected temperature and the residual</h3>
+  <p>With R<sub>nom</sub> known, the engine predicts what temperature a healthy joint would show at the present current, then subtracts it from the measured value:</p>
+  <div class="eq">T_expected = T_a + I² × R_nom × θ
+residual   = T_measured − T_expected
+           = I² × θ × (R_effective − R_nom)</div>
+  <p>The last line is the key result. The residual is proportional to the resistance drift <em>and</em> to the square of the current. At light load a drifting joint hides; at heavy load it shows. That is why the alarm uses the residual and not raw temperature: a joint that merely runs warm because of its geometry has a residual near zero, while a drifting one climbs. The (smoothed) residual is mapped to a status:</p>
+  <table class="sev"><tr><th>Residual</th><th>Status</th><th>Meaning</th></tr>
+    <tr><td>under 1 °C</td><td>Healthy</td><td>Normal</td></tr><tr><td>1 – 4 °C</td><td>Minor</td><td>Slightly warm, keep watching</td></tr>
+    <tr><td>4 – 15 °C</td><td>Intermediate</td><td>Drifting, likely days to weeks of time</td></tr><tr><td>15 – 40 °C</td><td>Serious</td><td>Electrician should look soon</td></tr><tr><td>40 °C and above</td><td>Emergency</td><td>Act now</td></tr></table>
+  <p>The expected-temperature step is solved as a small energy balance on a stream of air, and an independent three-phase electrical check confirms the resistance arithmetic. That check is only a quality signal and never changes a status. If the solve fails, the resistance is still recorded and the reading is marked, never dropped.</p>
+
+  <h3>10. Seeing the trend, not the moment</h3>
+  <figure class="fig"><svg viewBox="0 0 680 430" role="img" aria-label="Physics engine pipeline">
+    <rect class="bx" x="10" y="10" width="300" height="50" rx="8"/><text class="t" x="24" y="32">Inputs</text><text class="s" x="24" y="50">I, joint temperature, air temperature</text>
+    <rect class="bx" x="10" y="85" width="300" height="50" rx="8"/><text class="t" x="24" y="107">θ from air properties</text><text class="s" x="24" y="125">θ = 1 ÷ ((h_conv + h_rad) × A)</text>
+    <rect class="bx2" x="10" y="160" width="300" height="50" rx="8"/><text class="t" x="24" y="182">R_effective</text><text class="s" x="24" y="200">(T_j − T_a) ÷ (I² × θ)</text>
+    <rect class="bx" x="10" y="235" width="300" height="50" rx="8"/><text class="t" x="24" y="257">Baseline R_nom</text><text class="s" x="24" y="275">learned from the joint's own readings</text>
+    <rect class="bx" x="10" y="310" width="300" height="50" rx="8"/><text class="t" x="24" y="332">Expected temperature</text><text class="s" x="24" y="350">T_a + I² × R_nom × θ</text>
+    <rect class="bx2" x="10" y="385" width="300" height="40" rx="8"/><text class="t" x="24" y="410">Residual = measured − expected</text>
+    <rect class="bx" x="370" y="160" width="300" height="50" rx="8"/><text class="t" x="384" y="182">Smoothing (EWMA)</text><text class="s" x="384" y="200">calms noise, keeps real change</text>
+    <rect class="bx" x="370" y="235" width="300" height="50" rx="8"/><text class="t" x="384" y="257">Slope dR/dt over 7 days</text><text class="s" x="384" y="275">speed of drift, ohms per day</text>
+    <rect class="bx2" x="370" y="310" width="300" height="50" rx="8"/><text class="t" x="384" y="332">Days to critical</text><text class="s" x="384" y="350">(R_crit − R) ÷ slope</text>
+    <rect class="bx" x="370" y="385" width="300" height="40" rx="8"/><text class="t" x="384" y="410">CUSUM + unusual-pattern check</text>
+    <path class="ln" d="M160 60 V85" marker-end="url(#ah)"/><path class="ln" d="M160 135 V160" marker-end="url(#ah)"/><path class="ln" d="M160 210 V235" marker-end="url(#ah)"/><path class="ln" d="M160 285 V310" marker-end="url(#ah)"/><path class="ln" d="M160 360 V385" marker-end="url(#ah)"/>
+    <path class="ln" d="M310 185 H370" marker-end="url(#ah)"/><path class="ln" d="M520 210 V235" marker-end="url(#ah)"/><path class="ln" d="M520 285 V310" marker-end="url(#ah)"/><path class="ln" d="M310 405 H370" marker-end="url(#ah)"/>
+  </svg><figcaption>The engine, left to right: from raw readings to a residual, then from resistance to a time estimate.</figcaption></figure>
+  <p><strong>Smoothing (EWMA).</strong> Single readings jump because sensors are noisy. A running average that weights new readings by α smooths them while still following genuine change. With a window of N readings, α = 2 ÷ (N + 1):</p>
+  <div class="eq">S_t = S_(t−1) + α × (x_t − S_(t−1))          α = 2 ÷ (N + 1)</div>
+  <p><strong>Accumulation (CUSUM).</strong> After the baseline period we know the joint's own normal residual: mean μ and spread σ. Each new residual is standardised and fed into a bucket that cannot go below zero:</p>
+  <div class="eq">z_t = (residual_t − μ) ÷ σ
+C_t = max( 0, C_(t−1) + z_t − k )          k = 0.5 (slack)</div>
+  <p>Ordinary noise adds and removes roughly equal amounts, so the bucket hovers near the floor. A sustained shift of even about one σ adds about 0.5 each reading, so the bucket fills steadily. Because it cannot go negative, pure noise still leaves a small positive residue, so alert thresholds are set well above that floor and never at "greater than zero".</p>
+  <p><strong>Slope.</strong> Over the last seven days the engine fits a straight line to the smoothed resistance by least squares. The slope m is the drift in ohms per day:</p>
+  <div class="eq">m = Σ (t_i − t̄)(R_i − R̄) ÷ Σ (t_i − t̄)²</div>
+  <p><strong>Days to critical.</strong> The critical resistance is the one that would push the joint to the edge of "serious" (a 15 °C rise) at the breaker's full rated current. Using the heat balance again:</p>
+  <div class="eq">R_crit = ΔT_critical ÷ (I_rated² × θ)
+days   = (R_crit − R_now) ÷ m</div>
+  <p><em>Worked example:</em> θ = 50 K/W, rated 20 A, ΔT<sub>critical</sub> = 15 °C gives R<sub>crit</sub> = 15 ÷ (400 × 50) = 0.75 mΩ. If the joint is at 0.50 mΩ and rising by 0.025 mΩ per day, the estimate is (0.75 − 0.50) ÷ 0.025 = 10 days. If the slope is zero or negative, the joint is reported as not degrading, which is different from "far away". If R is already past critical, the answer is 0 days. Anchoring to rated current matters: a resistance can already be dangerous while the joint carries a light load and shows no heat yet.</p>
+  <p><strong>Unusual-pattern check.</strong> For each joint a model built from random splits learns that joint's own history. Readings that are easy to isolate with a few random cuts, because they sit far from everything seen before, receive an unusual score. It needs a good amount of history first, so it supports the other methods but never replaces them.</p>
+
+  <h3>11. Wasted energy, voltage and your electricity cost</h3>
+  <p>The same resistance tells us what the joint costs you. The voltage lost across a joint and the heat it wastes are:</p>
+  <div class="eq">ΔV_joint = I × R          P_loss = I² × R          E_loss = Σ I² × R × Δt</div>
+  <p><em>Example:</em> a joint at 6 mΩ carrying 20 A drops 0.12 V and wastes 2.4 W, which is about 21 kWh in a year for one joint, energy you pay for that only heats a terminal. For the building's own use, the box measures current only. Single-phase real power is P = V × I × PF, so the engine uses your supply voltage V and a power factor PF, and sums over time. With a unit price p, cost follows:</p>
+  <div class="eq">E (kWh) = Σ V × I × PF × Δt ÷ 3,600,000   (Δt in seconds)
+cost    = E × p</div>
+  <p><em>Example:</em> 10 A at 230 V and PF 0.9 is 2.07 kW; at ₹8 per unit that is about ₹16.6 per hour. Gaps in the data longer than 10 minutes are not counted as use. Because no voltage sensor is fitted, this is an estimate for budgeting and for spotting heavy panels, and your utility meter remains the reference for billing.</p>
+
+  <h3>12. The part that never depends on any of this</h3>
+  <p>The sensor box runs its own fixed rule: if any joint reaches 90 °C, the relay and buzzer switch on, and they switch off after the joint falls 5 °C below the limit or someone presses the reset button. A restart timer reboots the box if its program freezes, and a disconnected thermistor is reported as a fault rather than silently ignored. The cloud adds foresight; the box guarantees a last line of defence.</p>
+</div></section>
+
+
+<hr class="divider container">
+<section class="section" id="certificates"><div class="container">
+  <div class="section-head"><div class="eyebrow">Certificates</div><h2>Thirty certificates, prepared from real data.</h2>
+  <p>Hostels, schools, hospitals and commercial buildings are expected to hold a set of electrical, fire and operational certificates. Normally each one means a separate paid audit, often on a single day that may not represent the building. With PEMS much of the evidence is collected continuously, so the audit is faster and better informed.</p></div>
+  <div class="channels" style="margin-bottom:36px">
+    <div class="channel"><div class="channel-tag mono">TRACK 1 · NPMAI DIGITAL</div><h3>Issued from our records</h3><p>Built from continuous measurements, timestamped photo checklists and logs. These are records and operating logs; no outside signatory is needed.</p></div>
+    <div class="channel"><div class="channel-tag mono">TRACK 2 · ENGINEER-SIGNED</div><h3>Co-signed by a licensed engineer</h3><p>A Chartered Electrical Safety Engineer or licensed contractor reviews your data, visits to verify with calibrated instruments, and signs. Their sign-off is independent of our installation work.</p></div>
+  </div>
+  <h3 style="margin-bottom:12px">How a certificate reaches you</h3>
+  <div class="prose"><p><strong>1.</strong> The system prepares the document from your building's stored data. <strong>2.</strong> For Track 2, the engineer signs in securely, downloads it, and compares it with a physical audit, because things like earthing, insulation and protection devices cannot be read from sensors. <strong>3.</strong> The engineer signs it and uploads the signed copy. <strong>4.</strong> It appears in your dashboard with a unique verification link, ready to download. A sensor can show that a joint has stayed healthy; it cannot replace a measurement that has to be taken with an instrument. That is why each certificate below separates what the data provides from what must be verified on site.</p></div>
+  <div class="cert-filter"><button class="on" data-f="all">All 30</button><button data-f="e">Engineer-signed</button><button data-f="d">NPMAI digital</button></div>
+  {% set groups = [
+  ("Electrical safety", [
+   (1,"Periodic Electrical Safety Inspection","e","Occupied commercial buildings must have their installation inspected and tested at regular intervals. This is the basic proof that the wiring is safe to keep energised, and usually the first document an inspector asks for.","A continuous record of load and joint temperature instead of one day's snapshot, with every joint's status, alerts and repairs.","Visual check of the main panel, earthing continuity, and absence of loose or exposed conductors.","CEA Safety Regulations 2023 (inspection and testing); IS 732 (wiring); Electricity Act 2003."),
+   (2,"Multi-Storey Building Electrical Installation Dossier","e","Tall buildings move more power through risers and take longer to evacuate, so their electrical installation is documented and approved in more detail.","Floor-by-floor load for each panel and riser, thermal margins, and the status of the local failsafe.","Single-line diagram review, earth-pit resistance, and insulation tests with calibrated instruments.","CEA Safety Regulations 2023; NBC 2016 Part 4; IS 732; IS 3043."),
+   (3,"Basement and Riser Electrical Safety","e","Basements and shafts hold dense cabling, trap heat, and can flood. A fault there can travel vertically through the whole building.","Trend of the main incomer's current and joint temperature, and air temperature near the meter room or shaft.","Ventilation, a dry floor, and fire-stopped openings where cables pass through.","NBC 2016 Part 4; CEA Safety Regulations 2023."),
+   (4,"Generator (DG Set) Energisation and Safety","e","Switching from mains to a generator is a high-stress moment. Poor earthing or loose changeover joints are a classic source of fire and shock.","Feeder load and joint temperatures during generator runs, and phase balance.","Body and neutral earthing readings, and exhaust and fuel-line clearances.","CEA Safety Regulations 2023; IS 3043; NBC 2016 Part 4."),
+   (5,"Earth-Leakage (RCCB/ELCB) Protection","e","These devices are what stop a shock at the user. They are only useful if they are proven to trip within the time the standard allows.","Per-circuit load logs show which wet-area circuits (geysers, coolers, washrooms) are heavily used and where protection matters most.","Push-button test and a timed trip test at each floor distribution board.","IS 12640 (residual current devices); IS 3043; CEA Safety Regulations 2023."),
+   (6,"Switchgear and MCB Overload Rating Verification","e","A cable that is too thin for its breaker can overheat without ever tripping it. Ratings have to match the wire they protect.","Peak current seen by each monitored breaker compared with its rating.","Nameplate rating compared with the cable size actually installed.","IS/IEC 60898 (miniature circuit breakers); IS 732."),
+   (7,"Earth Pit and Equipotential Bonding Resistance","e","Earthing carries fault current away. A high-resistance earth turns a fault into live metalwork that someone can touch.","Supporting evidence only: stable phase-to-neutral behaviour and no unexplained heating trends.","A digital earth tester must measure the pit, and the watering or maintenance log must be recorded. These numbers cannot be inferred from sensors.","IS 3043 (earthing); CEA Safety Regulations 2023."),
+   (8,"Cable Insulation Resistance and Contact Integrity","e","Insulation resistance shows how aged a cable is; contact resistance shows how healthy its joints are. Together they cover the two commonest failure points.","The resistance of every monitored joint and how stable it has stayed against its own baseline.","An insulation (megger) test between phase and neutral and between phase and earth.","IS 732; NETA Maintenance Testing Specification and NFPA 70B for maintenance testing practice.")]),
+  ("Fire safety and thermography", [
+   (9,"Continuous Thermography and Hotspot Audit","e","Infrared surveys are the accepted way to find hot joints, but a handheld scan sees one moment, often when the load is low.","Continuous joint and air temperature, with the residual graded on the standard severity bands.","Check each sensor against a trusted thermometer at installation.","NETA Maintenance Testing Specification; NFPA 70B (infrared thermography practice)."),
+   (10,"Annual Fire Clearance: Electrical Section","e","Fire departments in many states renew a building's clearance every year and want proof that no electrical hazard is left open.","A full-year summary of thermal and load behaviour, and a list of hazards found and closed.","Working main isolator, closed panel doors, and a CO₂ extinguisher near the panel.","NBC 2016 Part 4; state fire service rules, which vary by state."),
+   (11,"Fire Extinguisher Inspection and Readiness","d","An extinguisher that has lost pressure or passed its test date is useless at the moment it is needed.","A digital register of each extinguisher: type, location, pressure-gauge photo, service date and expiry reminders.","A quick tag and pressure-needle check at each visit.","IS 2190 (selection, installation and maintenance of extinguishers); NBC 2016 Part 4."),
+   (12,"Emergency Lighting, Exit Signs and Escape-Route Log","d","People leave smoke-filled buildings by following lit exit signs and emergency lights, and both depend on healthy circuits and charged batteries.","Current and joint temperature on dedicated corridor and stair circuits, plus a timestamped photo log of lit signs.","Battery-backed lighting test on each landing.","NBC 2016 Part 4 (means of egress and fire safety)."),
+   (13,"Fire Pump and Hydrant Feeder Uptime","d","The pump is worthless if its power feeder is off or failing when the fire starts.","Continuous monitoring of the pump's breaker: current, joint temperature and power availability.","The pump breaker must be locked on and wired ahead of the building's main isolator.","NBC 2016 Part 4."),
+   (14,"Commercial Kitchen / Mess Wiring and Load Safety","e","Kitchens combine heavy continuous loads, heat, steam and grease, all of which attack wiring and joints.","Peak load and joint temperature trends on cooking and exhaust circuits.","Enclosed conduit kept free of grease, and heat-resistant cables.","IS 732; NBC 2016 Part 4; CEA Safety Regulations 2023."),
+   (15,"Staff Fire-Response and Evacuation Drill Record","d","A plan nobody has practised tends to fail. Regular drills, including how to isolate power, are expected of schools, hostels and coaching institutes.","A digital attendance sheet and drill-completion log, with reminders for the next one.","A short briefing for wardens on the main isolator and extinguisher use.","NBC 2016 Part 4; CBSE affiliation bye-laws for schools."),
+   (16,"Danger Notice and Panel Single-Line Diagram","d","Anyone opening a panel must know that it is live and what each breaker feeds. Missing labels cause both shocks and wrong isolations.","An automatically generated breaker directory from the system's own configuration.","Fitting the laminated danger notice and circuit directory inside the panel door.","CEA Safety Regulations 2023 (signage and identification provisions); IS 732.")]),
+  ("Insurance, utility and efficiency", [
+   (17,"Continuous Thermal Risk-Mitigation (for insurers)","e","Insurers price fire risk, and a building that can show active monitoring and a clean log is easier to underwrite.","Proof of 24-hour monitoring, a description of the local failsafe, and a defect log.","Installation photographs and an active monitoring ID.","Insurer underwriting requirements. Whether a premium discount applies is the insurer's decision."),
+   (18,"Sanctioned Load vs Maximum Demand","d","Utilities can penalise a connection that regularly exceeds its sanctioned load or contract demand, typically in the hottest months.","Peak current at the main incomer converted to kW and kVA using your supply voltage and power factor. This is an estimate, not a meter reading.","Enter the sanctioned load from your latest bill.","Your state's supply code and tariff order; Electricity Act 2003."),
+   (19,"3-Phase Load-Balancing and Neutral-Overload Audit","d","Unbalanced phases push current through the neutral, overheating it, and cause voltage problems and burnt neutrals.","Current of each phase and the neutral joint's temperature. This needs a sensor on every phase of the main panel.","Installation of phase-wise sensors on the main panel.","IS 732; IEC 60364 practice on neutral conductors."),
+   (20,"Electrical and HVAC Load Profile Report","d","Larger commercial buildings are expected to follow the national energy conservation code, and a load profile shows where the energy actually goes.","Hourly and seasonal current curves for air-conditioning and lighting circuits.","Floor area and connected air-conditioning tonnage.","Energy Conservation and Sustainable Building Code (ECSBC) 2024, Bureau of Energy Efficiency."),
+   (21,"Power Factor and Capacitor Bank Health","d","Many utilities penalise low power factor, and failing capacitor cells overheat long before they fail outright.","Current on the capacitor-bank feeder and the temperature of its contactor joint.","Visual check for swollen capacitor cans.","Your state's tariff order on power factor; capacitor manufacturers' guidance."),
+   (22,"Solar and Inverter Interconnection Safety","e","Rooftop solar adds DC circuits and back-feed from the roof, both of which need correct isolation and surge protection.","Current and isolator joint temperature on the AC and DC sides where suitable sensors are fitted.","DC surge protection and clear isolator labelling.","IEC 62446-1 (grid-connected PV systems); CEA regulations on distributed generation connectivity."),
+   (23,"Harmonic and Arc-Transient Surge Immunity","d","Electronic loads distort current, and loose joints can arc. Both stress equipment in labs and test centres.","Current peaks and rapid temperature jumps recorded as events.","Check that a Type-2 surge arrester is fitted at the main board.","IEEE 519 (harmonic limits); surge-protection practice under IEC 61643."),
+   (24,"Annual Preventive Maintenance and Loose-Lug Torquing","d","Proof that problems were found and fixed protects owners, parents and auditors alike.","An audit trail: each drift detected, the electrician's dispatch time, and the joint's resistance returning to its baseline after the repair.","A signed technician note after each terminal is tightened.","NFPA 70B; NETA Maintenance Testing Specification.")]),
+  ("Sector-specific", [
+   (25,"School Annual Fire and Electrical Safety Dossier","e","Affiliated schools must submit fire and electrical safety evidence, and the people at risk are children.","Thermal summary of campus panels, and the load profile of lab and computer-room breakers.","Earth-pit reading, earth-leakage check, and extinguisher and drill logs.","CBSE affiliation bye-laws; NBC 2016 Part 4; IS 3043."),
+   (26,"Student-Safety Verified Badge (hostels)","d","Parents choosing a hostel want a visible sign, which they can check themselves, that its wiring is being watched.","The building's live status shown through a public verification page and a QR code.","Mounting the laminated QR sticker at reception and on the main panel.","NPMAI's own live verification. This is a transparency badge, not a government certificate."),
+   (27,"Hospital / Clinic Critical-Care Feeder Reliability","e","Operating theatres, ICUs and oxygen plants cannot lose power, so heat building up in their feeders must be seen early.","Round-the-clock thermal and load stability on critical feeders and UPS panels.","Dual-source changeover and earthing checks.","NABH standards; CEA Safety Regulations 2023; IS 3043. Clinical-establishment rules vary by state."),
+   (28,"Lift Machine-Room Feeder and Motor Thermal Safety","e","Lift motors draw heavy starting current and sit in closed machine rooms, so a weak joint heats quickly and a failure traps people.","Inrush profile, phase balance and joint temperature on the lift feeder.","A lockable isolator and earth continuity.","IS 14665 (electric traction lifts); CEA Safety Regulations 2023."),
+   (29,"Server Room / UPS and IT Load Thermal Audit","d","IT loads run continuously, and heat harms both the equipment and the connections that feed it.","UPS input and output breaker current, joint-over-air temperature margin, and room air temperature.","Cooling check against a recommended room range (commonly 18-27 °C per ASHRAE; your site may set a stricter limit).","ASHRAE TC 9.9 thermal guidelines."),
+   (30,"Lease / Handover Electrical Fitness","e","At handover, owner and tenant both want proof that the electrical system had no existing faults, so later problems are not argued about.","A baseline resistance fingerprint of every breaker on the floor, recorded at handover.","A visual panel and load check at signing.","Common lease and acceptance-testing practice (NETA acceptance testing).")])] %}
+  {% for g, items in groups %}
+  <div class="cert-group"><h3>{{ g }}</h3>
+    {% for n, t, s, why, uses, visit, src in items %}
+    <details class="cert cert-item" data-s="{{ s }}"><summary><span class="n">{{ n }}</span><span>{{ t }}</span><span class="tag">{{ 'ENGINEER' if s == 'e' else 'DIGITAL' }}</span></summary>
+      <div class="body"><p><b>Why it matters.</b> {{ why }}</p><p><b>What PEMS contributes.</b> {{ uses }}</p><p><b>What must be verified on site.</b> {{ visit }}</p><p><b>Basis.</b> {{ src }}</p></div></details>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <p class="fine">The basis lines name the standards each certificate is built around. Which clauses apply, which authority accepts a document, and how often it must be renewed depend on your state and building type. Our engineers confirm this for your building during the site review, and the signing engineer has the final word.</p>
+</div></section>
+
+
+<hr class="divider container">
+<section class="section" id="monitoring"><div class="container">
+  <div class="section-head"><div class="eyebrow">Once you are live</div><h2>What you see, and what can happen.</h2></div>
+  <div class="channels">
+    <div class="channel"><h3>Your dashboard, on any phone</h3><p>Every panel and joint grouped by floor, with live status, current, temperature, and the days-left estimate where a joint is drifting.</p></div>
+    <div class="channel"><h3>Electricity use and cost</h3><p>Enter your unit price once. See estimated usage and cost for each panel, by day, week or month, plus the energy wasted as heat in weak joints.</p></div>
+    <div class="channel"><h3>If a joint starts to drift</h3><p>You get a plain-language explanation of which joint, why it matters and what to do, and an alert when severity reaches serious or emergency. Our engineers attend and retighten, then the joint is re-measured to confirm the fix.</p></div>
+    <div class="channel"><h3>If it overheats suddenly</h3><p>The sensor box sounds its local alarm and trips its relay on its own, even if the internet is down.</p></div>
+    <div class="channel"><h3>If the internet or a sensor drops</h3><p>The box keeps watching and stores readings to send later. A disconnected sensor is reported as a gap rather than silently ignored.</p></div>
+    <div class="channel"><h3>Your certificates</h3><p>Issued certificates sit in your dashboard with a verification link, and our team tracks renewals so none lapses unnoticed.</p></div>
+  </div>
+</div></section>
+
+<hr class="divider container">
+<section class="section" id="about"><div class="container">
+  <div class="section-head"><div class="eyebrow">Who builds this</div><h2>An engineering company, not a first-time startup.</h2></div>
+  <div class="org-grid">
+    <div class="org-card"><div class="org-kicker mono">PARENT</div><h3>NPMAI ECOSYSTEM</h3><p>A research and engineering collective across AI and software, physics and energy, chemistry, mathematics and policy research.</p><a class="org-link" href="https://npmai.netlify.app" target="_blank" rel="noopener">Visit NPMAI ECOSYSTEM ↗</a></div>
+    <div class="org-card"><div class="org-kicker mono">DELIVERING ENTITY</div><h3>NPMAI Engineering Solutions Pvt. Ltd.</h3><p>The company under which PEMS is engineered, installed and supported.</p><p class="fine">CEO: Dr. Anand Ranganathan · Founder &amp; Lead Systems Architect: Sonu Kumar</p></div>
+  </div>
+</div></section>
+
+<section class="section contact-section" id="contact"><div class="container"><div class="wa-box">
+  <div class="eyebrow">Get started</div>
+  <h2 style="font-size:clamp(26px,3.2vw,38px);margin-bottom:16px">Tell us about your building.</h2>
+  <p class="contact-sub">Message the location, number of floors and roughly how many panels. Our engineers will speak with you, visit, and then give you a plan and cost.</p>
+  <a href="{{ wa }}" target="_blank" rel="noopener" class="btn btn-thermal contact-btn">WhatsApp +91 78784 55129</a>
+</div></div></section>
+</main>
+
+<footer class="footer"><div class="container footer-bottom mono">© 2026 NPMAI Engineering Solutions Private Limited, under the NPMAI ECOSYSTEM.</div></footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

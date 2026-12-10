@@ -1,0 +1,189 @@
+# NPMAI-PEMS cloud stack. NOT yet run end-to-end (the sandbox used for development had no Docker):
+# expect to fix small things on the first `docker compose up`.
+#
+#   cp .env.example .env      # then edit .env
+#   docker compose up -d --build
+#   docker compose logs -f migrate emqx-init     # both should finish with exit code 0
+#
+# Add a device (prints its keys ONCE - copy them into the firmware config.h):
+#   docker compose run --rm provision --device-id esp32-2F-01 --building-id <id> --panel-id panel-2F-main-<site>
+# (panel IDs must be unique across ALL buildings; building_id is shown on the website account.)
+
+x-server-env: &server-env
+  DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@timescaledb:5432/${POSTGRES_DB}
+  REDIS_URL: redis://redis:6379/0
+  MQTT_HOST: emqx
+  MQTT_PORT: "1883"
+  MQTT_INGESTION_USERNAME: ${MQTT_INGESTION_USERNAME}
+  MQTT_INGESTION_PASSWORD: ${MQTT_INGESTION_PASSWORD}
+  SECRET_KEY: ${SECRET_KEY}
+  LAYER5_PRIMARY_PROVIDER: ${LAYER5_PRIMARY_PROVIDER:-anthropic}
+  LAYER5_FALLBACK_PROVIDERS: ${LAYER5_FALLBACK_PROVIDERS:-["openai","gemini","grok"]}
+  LAYER5_DAILY_SPEND_CAP_USD: ${LAYER5_DAILY_SPEND_CAP_USD:-5.0}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+  GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash}
+  GROK_API_KEY: ${GROK_API_KEY:-}
+  GROK_MODEL: ${GROK_MODEL:-grok-4}
+  FCM_SERVICE_ACCOUNT_JSON_PATH: /srv/secrets/fcm-service-account.json
+
+x-server: &server
+  build: ./NPMAI_Server
+  restart: unless-stopped
+  environment: *server-env
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_started
+    emqx-init:
+      condition: service_completed_successfully
+
+services:
+  timescaledb:
+    image: ${TIMESCALE_IMAGE:-timescale/timescaledb:latest-pg16}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Runs Database/001..008 in filename order, then exits. Safe to re-run on every start.
+  migrate:
+    image: ${TIMESCALE_IMAGE:-timescale/timescaledb:latest-pg16}
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+    volumes:
+      - ./Database:/migrations:ro
+    environment:
+      PGURL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@timescaledb:5432/${POSTGRES_DB}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        for f in /migrations/*.sql; do
+          echo "== applying $$f"
+          psql "$$PGURL" -v ON_ERROR_STOP=1 -f "$$f"
+        done
+    restart: "no"
+
+  redis:
+    image: ${REDIS_IMAGE:-redis:7-alpine}
+    restart: unless-stopped
+    volumes:
+      - redisdata:/data
+
+  emqx:
+    image: ${EMQX_IMAGE:-emqx/emqx:5.8}
+    restart: unless-stopped
+    environment:
+      EMQX_DASHBOARD__DEFAULT_USERNAME: ${EMQX_DASHBOARD_USERNAME}
+      EMQX_DASHBOARD__DEFAULT_PASSWORD: ${EMQX_DASHBOARD_PASSWORD}
+      # Username + password login for devices, stored in EMQX's own database
+      # (Client/mqtt_user.py and Client/provision_device.py add the users).
+      EMQX_AUTHENTICATION__1__MECHANISM: password_based
+      EMQX_AUTHENTICATION__1__BACKEND: built_in_database
+      EMQX_AUTHENTICATION__1__USER_ID_TYPE: username
+    ports:
+      - "1883:1883"      # MQTT from the devices (use TLS/8883 in production)
+      - "18083:18083"    # EMQX dashboard
+    volumes:
+      - emqxdata:/opt/emqx/data
+
+  # Creates the ingestion service's broker login, then exits.
+  emqx-init:
+    image: python:3.12-slim
+    depends_on:
+      - emqx
+    volumes:
+      - ./Client:/app:ro
+    environment:
+      EMQX_API_URL: http://emqx:18083/api/v5
+      EMQX_DASHBOARD_USERNAME: ${EMQX_DASHBOARD_USERNAME}
+      EMQX_DASHBOARD_PASSWORD: ${EMQX_DASHBOARD_PASSWORD}
+      MQTT_INGESTION_USERNAME: ${MQTT_INGESTION_USERNAME}
+      MQTT_INGESTION_PASSWORD: ${MQTT_INGESTION_PASSWORD}
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@timescaledb:5432/${POSTGRES_DB}
+    entrypoint: ["sh", "-c"]
+    command: ["pip install --no-cache-dir -q httpx asyncpg && python /app/mqtt_user.py"]
+    restart: "no"
+
+  # One-off tool: registers a device in the database and the broker. Not started by `up`.
+  provision:
+    profiles: ["tools"]
+    image: python:3.12-slim
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      emqx:
+        condition: service_started
+    volumes:
+      - ./Client:/app:ro
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@timescaledb:5432/${POSTGRES_DB}
+      EMQX_API_URL: http://emqx:18083/api/v5
+      EMQX_DASHBOARD_USERNAME: ${EMQX_DASHBOARD_USERNAME}
+      EMQX_DASHBOARD_PASSWORD: ${EMQX_DASHBOARD_PASSWORD}
+    entrypoint: ["sh", "-c", "pip install --no-cache-dir -q httpx asyncpg && exec python /app/provision_device.py \"$$@\"", "--"]
+
+  # ---- Layers 2-6 ----
+  ingestion:            # Layer 2: MQTT + HTTPS in, raw_telemetry out
+    <<: *server
+    ports:
+      - "8000:8000"
+
+  physics:              # Layer 3
+    <<: *server
+    command: ["python", "-m", "app.physics_service"]
+
+  features:             # Layer 4
+    <<: *server
+    command: ["python", "-m", "app.feature_service"]
+    volumes:
+      - anomaly_models:/srv/models
+
+  audit:                # Layer 5: scheduled + event-triggered LLM audits
+    <<: *server
+    command: ["python", "-m", "app.layer5.audit_service"]
+
+  dispatcher:           # Layer 6: push notifications
+    <<: *server
+    command: ["python", "-m", "app.layer6.dispatcher_service"]
+    volumes:
+      - ./NPMAI_Server/secrets:/srv/secrets:ro
+
+  api:                  # chat console + notification-token registration (needs a login token)
+    <<: *server
+    command: ["uvicorn", "app.api_main:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+
+  website:
+    build: ./NPMAI_Server/website
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@timescaledb:5432/${POSTGRES_DB}
+      SECRET_KEY: ${SECRET_KEY}
+      SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
+    ports:
+      - "5050:5050"
+
+volumes:
+  pgdata:
+  redisdata:
+  emqxdata:
+  anomaly_models:

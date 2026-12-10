@@ -1,0 +1,20 @@
+# Python dependencies for every NPMAI_Server process (ingestion, physics, features,
+# audit, dispatcher, user API). Built for Python 3.12 (see Dockerfile).
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+asyncpg>=0.29
+gmqtt>=0.6.16
+redis>=5.0.1
+pydantic>=2.7
+pydantic-settings>=2.3
+httpx>=0.27
+itsdangerous>=2.2
+tzdata>=2024.1          # IANA timezone data for the audit scheduler (slim images may lack it)
+numpy>=1.26
+scikit-learn>=1.4
+joblib>=1.3
+CoolProp>=6.6           # thermal model
+tespy>=0.7              # thermal model
+pypsa>=0.28             # electrical cross-check
+google-auth>=2.29       # Firebase (FCM) service-account auth
+requests>=2.31          # transport used by google-auth

@@ -1,0 +1,28 @@
+HOW TO PUT THESE CHANGES INTO YOUR REPO AND PUSH
+================================================
+All patches are made against your original commit 7113ddd "Layer7 and Related Database Updated and created".
+
+WHICH FILE DO I USE?
+  - You have NOT applied anything yet           -> use FULL_all_rounds.patch (everything in one go)
+  - You already pushed round 1 (first patch)    -> use ROUND2_second_patch.patch on top of it
+  ROUND1_first_patch.patch is the same as the first one you were given, kept for reference.
+
+OPTION A (recommended - keeps file history, handles all renames/moves)
+  1. Open a terminal in your NPMAI-EMS repo folder. Make sure `git status` is clean.
+  2. git checkout -b pems-bugfixes
+  3. git apply --check path/to/FULL_all_rounds.patch      (prints nothing if it fits)
+  4. git apply --index path/to/FULL_all_rounds.patch
+  5. git commit -m "Node-v2 firmware, DB migration order, client + server fixes, Layer 6 code"
+  6. git push -u origin pems-bugfixes
+  Then open a pull request, or merge into main yourself.
+
+OPTION B (if step 3 shows errors, e.g. you changed files since that commit)
+  1. Unzip NPMAI-EMS_current.zip somewhere.
+  2. In your repo, DELETE the folders Client, Database, NPMAI_Sensor_Node, NPMAI_Server and test
+     (this removes the old file names; copy aside any changes you made there since).
+  3. Copy those folders plus README.md, PEMS_WORKLOG.md and .gitignore from the unzipped folder into your repo.
+  4. git add -A && git commit -m "..." && git push
+  Git detects the renames on its own.
+
+The test_harness folder holds the scripts I used to test (they need pgserver, psycopg2, asyncpg, a Redis server;
+paths inside them point at my sandbox and need adjusting). You do not need them to run the project.
