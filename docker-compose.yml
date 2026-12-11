@@ -157,11 +157,11 @@ services:
 
   audit:                # Layer 5: scheduled + event-triggered LLM audits
     <<: *server
-    command: ["python", "-m", "app.layer5.audit_service"]
+    command: ["python", "-m", "layer5.audit_service"]
 
   dispatcher:           # Layer 6: push notifications
     <<: *server
-    command: ["python", "-m", "app.layer6.dispatcher_service"]
+    command: ["python", "-m", "layer6.dispatcher_service"]
     volumes:
       - ./NPMAI_Server/secrets:/srv/secrets:ro
 
