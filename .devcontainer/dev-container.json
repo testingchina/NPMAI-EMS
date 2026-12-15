@@ -1,0 +1,25 @@
+{
+  "name": "NPMAI_Server Codespace",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true
+    }
+  },
+  "forwardPorts": [
+    5000,
+    8000,
+    1883,
+    8083
+  ],
+  "postCreateCommand": "test -f .env || (test -f .env.example && cp .env.example .env) || true",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "ms-python.python"
+      ]
+    }
+  }
+}

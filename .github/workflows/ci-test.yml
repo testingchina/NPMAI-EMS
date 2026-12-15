@@ -1,0 +1,52 @@
+name: NPMAI_Server Compose Test
+
+on:
+  push:
+    branches: [NPMAI-PEMSv2]
+  pull_request:
+    branches: [NPMAI-PEMSv2]
+  workflow_dispatch:
+
+jobs:
+  docker-compose-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare .env file from GitHub Secret
+        env:
+           ENV_FILE: ${{ secrets.ENV_FILE }}
+        run: |
+                if [ -n "$ENV_FILE" ]; then
+                  printf '%s\n' "$ENV_FILE" > .env
+                elif [ -f .env.example ]; then
+                  cp .env.example .env
+                else
+                  touch .env
+                fi
+
+      - name: Build and start services with Docker Compose
+        run: |
+          docker compose version
+          docker compose up -d --build
+
+      - name: Wait for services to initialize
+        run: |
+          sleep 15
+          docker compose ps
+
+      - name: Check service logs and health
+        run: |
+          docker compose logs --tail=100
+          # Fail if any container exited with non-zero status
+          if docker compose ps --status exited | grep -q "Exit"; then
+            echo "One or more containers exited unexpectedly."
+            exit 1
+          fi
+
+      - name: Tear down test stack
+        if: always()
+        run: docker compose down -v
